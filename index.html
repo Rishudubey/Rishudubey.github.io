@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rishu Kumar Dubey | Python Developer & ML Enthusiast</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Rishu Kumar Dubey - Python Developer, Machine Learning Enthusiast, and Data Analyst." />
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #111827;
+      --accent: #6366f1;        /* Indigo */
+      --accent-2: #22d3ee;      /* Cyan */
+      --accent-3: #f97316;      /* Orange (small highlights) */
+      --accent-soft: rgba(99,102,241,0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.45);
+      --radius-xl: 18px;
+      --radius-full: 999px;
+      --transition-fast: 0.2s ease;
+      --max-width: 1080px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* HEADER / NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(15,23,42,0.98), rgba(15,23,42,0.86), transparent);
+      border-bottom: 1px solid rgba(148,163,184,0.18);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      background: radial-gradient(circle at 20% 0%, #22d3ee, #6366f1, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #020617;
+      box-shadow: 0 10px 30px rgba(59,130,246,0.6);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .logo-badge:hover {
+      transform: translateY(-1px) rotate(-5deg);
+      box-shadow: 0 14px 36px rgba(59,130,246,0.8);
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-title span:first-child {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      font-size: 0.98rem;
+    }
+
+    .nav-title span:last-child {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      padding: 0.4rem 0.6rem;
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--transition-fast), color var(--transition-fast), transform 0.1s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      bottom: 2px;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(to right, var(--accent-2), var(--accent));
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 80%;
+    }
+
+    .nav-links a:hover {
+      color: #e5e7eb;
+      background: rgba(148,163,184,0.09);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(129,140,248,0.7);
+      background: radial-gradient(circle at top left, rgba(129,140,248,0.35), transparent);
+      font-size: 0.82rem;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: 0 10px 24px rgba(79,70,229,0.5);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .nav-cta span {
+      font-size: 1rem;
+      color: #22c55e;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(79,70,229,0.7);
+      background: radial-gradient(circle at top left, rgba(129,140,248,0.5), transparent);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 3rem 0 2.5rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.18rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.3);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.2), transparent);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3vw + 1rem, 2.9rem);
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(to right, #a5b4fc, #22d3ee, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 34rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .tag {
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.35);
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(15,23,42,0.85);
+      transition: background var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .tag:hover {
+      background: rgba(37,99,235,0.35);
+      border-color: rgba(129,140,248,0.9);
+      transform: translateY(-1px);
+      color: #e5e7eb;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .btn-primary {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #4f46e5, #22d3ee);
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 15px 35px rgba(34,197,235,0.4);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) translateX(1px);
+      box-shadow: 0 22px 40px rgba(34,197,235,0.6);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 0.55rem 1.2rem;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.9);
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform 0.1s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(30,64,175,0.55);
+      color: #e5e7eb;
+      border-color: rgba(129,140,248,0.9);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      color: #a5b4fc;
+      font-weight: 500;
+    }
+
+    /* HERO RIGHT CARD */
+    .hero-right {
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-card {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 26px;
+      padding: 1.4rem 1.3rem 1.5rem;
+      background: radial-gradient(circle at top left, rgba(79,70,229,0.38), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(34,197,235,0.4), transparent 55%),
+                  #020617;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148,163,184,0.35);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .profile-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 50px rgba(15,23,42,0.95);
+      border-color: rgba(129,140,248,0.9);
+    }
+
+    .profile-glow {
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 0 0, rgba(56,189,248,0.33), transparent 55%),
+                  radial-gradient(circle at 100% 100%, rgba(129,140,248,0.4), transparent 55%);
+      opacity: 0.55;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .profile-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 999px;
+      border: 2px solid rgba(248,250,252,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      background: radial-gradient(circle at 30% 0%, #22c55e, #22d3ee, #6366f1);
+      color: #020617;
+      box-shadow: 0 12px 30px rgba(15,23,42,0.9);
+    }
+
+    .profile-name {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .profile-role {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .profile-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.5);
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .profile-section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-list {
+      list-style: none;
+      font-size: 0.82rem;
+      color: #e5e7eb;
+      margin-bottom: 0.7rem;
+    }
+
+    .profile-list li::before {
+      content: "•";
+      color: #22c55e;
+      margin-right: 0.4rem;
+    }
+
+    .profile-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(148,163,184,0.3);
+      padding-top: 0.6rem;
+      margin-top: 0.6rem;
+    }
+
+    .pill-soft {
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.5);
+      font-size: 0.74rem;
+      color: #a5b4fc;
+    }
+
+    /* SECTIONS */
+    main {
+      padding-bottom: 2.5rem;
+    }
+
+    section {
+      padding: 1.2rem 0;
+    }
+
+    .section-heading {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .card {
+      background: rgba(15,23,42,0.98);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(30,64,175,0.7);
+      padding: 0.85rem 0.95rem;
+      box-shadow: 0 14px 32px rgba(15,23,42,0.9);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(129,140,248,0.95);
+      background: radial-gradient(circle at top left, rgba(79,70,229,0.3), rgba(15,23,42,1));
+      box-shadow: 0 18px 40px rgba(15,23,42,1);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.35);
+      color: var(--muted);
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform 0.1s;
+    }
+
+    .chip:hover {
+      background: rgba(37,99,235,0.5);
+      border-color: rgba(129,140,248,0.95);
+      color: #e5e7eb;
+      transform: translateY(-1px);
+    }
+
+    /* RESUME SECTION */
+    .resume-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .resume-card {
+      background: rgba(15,23,42,0.98);
+      border-radius: 20px;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(37,99,235,0.8);
+      box-shadow: 0 16px 40px rgba(15,23,42,0.95);
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .resume-card::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle at top, rgba(56,189,248,0.2), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .resume-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 50px rgba(15,23,42,1);
+      border-color: rgba(129,140,248,0.95);
+    }
+
+    .resume-card:hover::before {
+      opacity: 1;
+    }
+
+    .resume-tagline {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .resume-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .resume-badge {
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.6);
+      font-size: 0.74rem;
+      color: #e5e7eb;
+    }
+
+    .resume-side-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(15,23,42,0.96);
+      border-radius: 16px;
+      padding: 0.85rem 0.9rem;
+      border: 1px dashed rgba(148,163,184,0.6);
+    }
+
+    /* PROJECTS WITH IMAGES */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .project-card {
+      background: rgba(15,23,42,0.98);
+      border-radius: 20px;
+      padding: 0.9rem 0.9rem 1rem;
+      border: 1px solid rgba(37,99,235,0.75);
+      box-shadow: 0 14px 35px rgba(15,23,42,0.95);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(56,189,248,0.16), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 45px rgba(15,23,42,1);
+      border-color: rgba(129,140,248,0.95);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-image-wrapper {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(30,64,175,0.8);
+    }
+
+    .project-image {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform 0.25s ease;
+    }
+
+    .project-card:hover .project-image {
+      transform: scale(1.08);
+    }
+
+    .project-image-label {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      padding: 0.16rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.75);
+      border: 1px solid rgba(148,163,184,0.75);
+      font-size: 0.7rem;
+      color: #e5e7eb;
+    }
+
+    .project-kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .project-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+
+    .project-tech {
+      font-size: 0.78rem;
+      color: #a5b4fc;
+      margin-bottom: 0.2rem;
+    }
+
+    .project-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .project-bullets {
+      list-style: none;
+      font-size: 0.78rem;
+      color: #e5e7eb;
+      padding-left: 0.1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .project-bullets li::before {
+      content: "–";
+      color: #22d3ee;
+      margin-right: 0.35rem;
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: auto;
+    }
+
+    .link-inline {
+      font-size: 0.78rem;
+      color: #a5b4fc;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+    }
+
+    .link-inline:hover {
+      color: #e5e7eb;
+    }
+
+    /* ACHIEVEMENTS & CERTIFICATIONS */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .badge-card {
+      background: rgba(15,23,42,0.98);
+      border-radius: 16px;
+      padding: 0.8rem 0.9rem;
+      border: 1px solid rgba(55,65,81,0.9);
+      box-shadow: 0 12px 30px rgba(15,23,42,0.9);
+      font-size: 0.82rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .badge-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 38px rgba(15,23,42,1);
+      border-color: rgba(129,140,248,0.95);
+      background: radial-gradient(circle at top left, rgba(79,70,229,0.24), rgba(15,23,42,1));
+    }
+
+    .badge-title {
+      font-weight: 550;
+      margin-bottom: 0.2rem;
+    }
+
+    .badge-meta {
+      font-size: 0.76rem;
+      color: #9ca3af;
+      margin-bottom: 0.15rem;
+    }
+
+    .badge-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .badge-tag {
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      font-size: 0.72rem;
+      color: #e5e7eb;
+      background: rgba(15,23,42,0.9);
+    }
+
+    /* EDUCATION */
+    .timeline {
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+    }
+
+    .timeline-item {
+      padding: 0.7rem 0.75rem;
+      border-radius: 0.9rem;
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(31,41,55,0.9);
+      transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .timeline-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(129,140,248,0.9);
+      background: radial-gradient(circle at top left, rgba(79,70,229,0.18), rgba(15,23,42,1));
+    }
+
+    .timeline-title {
+      font-weight: 550;
+      margin-bottom: 0.1rem;
+    }
+
+    .timeline-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .timeline-extra {
+      font-size: 0.78rem;
+      color: #a5b4fc;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-card {
+      background: rgba(15,23,42,0.97);
+      border-radius: var(--radius-xl);
+      padding: 0.95rem 1rem;
+      border: 1px solid rgba(37,99,235,0.75);
+      box-shadow: 0 16px 40px rgba(15,23,42,0.95);
+      font-size: 0.83rem;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 46px rgba(15,23,42,1);
+      border-color: rgba(129,140,248,0.95);
+    }
+
+    .contact-row {
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+
+    .social-pill {
+      font-size: 0.78rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(129,140,248,0.7);
+      background: rgba(15,23,42,0.96);
+      color: #e5e7eb;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .social-pill:hover {
+      background: rgba(79,70,229,0.7);
+      border-color: rgba(191,219,254,0.95);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      border-top: 1px solid rgba(30,64,175,0.75);
+      padding: 0.9rem 0 1.2rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: auto;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero {
+        padding-top: 2.1rem;
+      }
+      .hero-right {
+        order: -1;
+      }
+      .profile-card {
+        max-width: 100%;
+      }
+      .contact-grid,
+      .resume-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header>
+      <div class="container">
+        <nav class="nav">
+          <div class="nav-left">
+            <div class="logo-badge">R</div>
+            <div class="nav-title">
+              <span>Rishu Kumar Dubey</span>
+              <span>Python • ML • Data</span>
+            </div>
+          </div>
+          <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#resume">Resume</a>
+            <a href="#projects">Projects</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact" class="nav-cta">
+              <span>●</span> Open to Opportunities
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+      <div class="container">
+        <!-- HERO -->
+        <section class="hero" id="about">
+          <div class="hero-inner">
+            <div class="hero-left">
+              <div class="hero-kicker">
+                <span>Python • Machine Learning • Data Analysis</span>
+              </div>
+              <h1 class="hero-title">
+                Turning <span class="hero-highlight">data & code</span> into practical solutions.
+              </h1>
+              <p class="hero-subtitle">
+                I’m a BCA student at BIT Mesra focusing on
+                <strong>Python development</strong>, <strong>machine learning</strong>, and
+                <strong>data analysis</strong>. I build projects like AI resume screening, fraud detection models,
+                and academic analytics dashboards to learn by doing.
+              </p>
+
+              <div class="hero-tags">
+                <span class="tag">Python Developer</span>
+                <span class="tag">ML Enthusiast</span>
+                <span class="tag">Data Analyst</span>
+                <span class="tag">BCA 2023–26 • BIT Mesra</span>
+              </div>
+
+              <div class="hero-actions">
+                <a href="#projects" class="btn-primary">
+                  View Projects
+                  <span>↗</span>
+                </a>
+                <!-- Replace with your resume PDF link -->
+                <a href="Rishu_Kumar_Dubey_ATS_Resume_v2.pdf" class="btn-ghost" target="_blank">
+                  Download Resume (PDF)
+                </a>
+              </div>
+
+              <p class="hero-meta">
+                Currently exploring: <span>better ML pipelines, evaluation, and cleaner data workflows.</span>
+              </p>
+            </div>
+
+            <div class="hero-right">
+              <div class="profile-card">
+                <div class="profile-glow"></div>
+                <div class="profile-inner">
+                  <div class="avatar">R</div>
+                  <div class="profile-name">Rishu Kumar Dubey</div>
+                  <div class="profile-role">Python • ML • Data Analysis</div>
+                  <div class="profile-pill">
+                    <span>📍 Ranchi, India</span>
+                  </div>
+
+                  <div class="profile-section">
+                    <div class="profile-section-title">Core Stack</div>
+                    <ul class="profile-list">
+                      <li>Python, DSA, ML (basics)</li>
+                      <li>Power BI & Excel dashboards</li>
+                      <li>Jupyter Notebook, GitHub</li>
+                    </ul>
+                  </div>
+
+                  <div class="profile-section">
+                    <div class="profile-section-title">Focus Areas</div>
+                    <ul class="profile-list">
+                      <li>ML models for real data</li>
+                      <li>Data cleaning & analysis</li>
+                    </ul>
+                  </div>
+
+                  <div class="profile-footer">
+                    <span>Open to internships • 2025</span>
+                    <span class="pill-soft">BCA • BIT Mesra</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+          <h2 class="section-heading">Skills</h2>
+          <p class="section-subtitle">Technologies and concepts I use regularly.</p>
+
+          <div class="skills-grid">
+            <div class="card">
+              <h3>Programming & CS Fundamentals</h3>
+              <div class="chip-row">
+                <span class="chip">Python</span>
+                <span class="chip">Data Structures & Algorithms</span>
+                <span class="chip">Problem Solving</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Machine Learning & Data</h3>
+              <div class="chip-row">
+                <span class="chip">ML (Basics)</span>
+                <span class="chip">Classification Models</span>
+                <span class="chip">Model Evaluation</span>
+                <span class="chip">Data Cleaning</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Tools & Platforms</h3>
+              <div class="chip-row">
+                <span class="chip">Jupyter Notebook</span>
+                <span class="chip">VS Code</span>
+                <span class="chip">Git & GitHub</span>
+                <span class="chip">SQL (Basics)</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Analytics & Visualization</h3>
+              <div class="chip-row">
+                <span class="chip">Excel (Dashboards)</span>
+                <span class="chip">Excel (Pivot Tables)</span>
+                <span class="chip">Power BI</span>
+                <span class="chip">Reporting</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RESUME SECTION -->
+        <section id="resume">
+          <h2 class="section-heading">Resume</h2>
+          <p class="section-subtitle">
+            ATS-optimized resume focused on Python, Machine Learning, and Data Analysis.
+          </p>
+
+          <div class="resume-layout">
+            <div class="resume-card">
+              <h3 style="margin-bottom:0.3rem;">Download My Resume (PDF)</h3>
+              <p class="resume-tagline">
+                This resume is optimized for Applicant Tracking Systems (ATS) and highlights my skills in
+                Python, ML, and Data Analysis with relevant projects.
+              </p>
+              <a href="Rishu_Kumar_Dubey_ATS_Resume_v2.pdf" class="btn-primary" target="_blank" style="margin-top:0.4rem; display:inline-flex;">
+                Download Resume PDF
+                <span>⬇</span>
+              </a>
+              <div class="resume-badges">
+                <span class="resume-badge">Python Developer</span>
+                <span class="resume-badge">ML Enthusiast</span>
+                <span class="resume-badge">Data Analyst</span>
+                <span class="resume-badge">Entry-level • Fresher</span>
+              </div>
+            </div>
+
+            <div class="resume-side-note">
+              <strong>Tip:</strong> You can also find my detailed project code and updates on my
+              <a href="https://github.com/Rishudubey" class="link-inline" target="_blank" rel="noreferrer">GitHub profile</a>.
+              I keep improving my resume and portfolio as I build more projects and prepare for placements.
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS WITH IMAGES -->
+        <section id="projects">
+          <h2 class="section-heading">Projects</h2>
+          <p class="section-subtitle">
+            A few projects that showcase my work in Python, ML, and analytics.
+          </p>
+
+          <div class="projects-grid">
+            <!-- Project 1 -->
+            <article class="project-card">
+              <div class="project-image-wrapper">
+                <!-- Replace src with your screenshot path -->
+                <img src="images/ai-resume-screener.jpg" alt="AI Resume Screening System" class="project-image" />
+                <div class="project-image-label">App Preview</div>
+              </div>
+              <div class="project-kicker">NLP • Python</div>
+              <div class="project-title">AI Resume Screening System</div>
+              <div class="project-tech">Python · Basic NLP (TF-IDF, Cosine Similarity)</div>
+              <p class="project-desc">
+                A tool that evaluates and ranks resumes based on a given job description.
+              </p>
+              <ul class="project-bullets">
+                <li>Extracts skills and computes a “fit score” between resume and JD.</li>
+                <li>Supports multiple resumes and exports scores to CSV.</li>
+              </ul>
+              <div class="project-footer">
+                <span>Focus: ML logic & text matching</span>
+                <a href="https://github.com/Rishudubey" class="link-inline" target="_blank" rel="noreferrer">
+                  View on GitHub
+                </a>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card">
+              <div class="project-image-wrapper">
+                <!-- Replace src with your screenshot path -->
+                <img src="images/credit-card-fraud.jpg" alt="Credit Card Fraud Detection" class="project-image" />
+                <div class="project-image-label">Model Dashboard</div>
+              </div>
+              <div class="project-kicker">ML • Classification</div>
+              <div class="project-title">Credit Card Fraud Detection</div>
+              <div class="project-tech">Python · ML (Classification)</div>
+              <p class="project-desc">
+                A classification model trained to identify suspicious or fraudulent transactions.
+              </p>
+              <ul class="project-bullets">
+                <li>Performed preprocessing and handled class imbalance.</li>
+                <li>Focused on reducing false positives while maintaining precision.</li>
+              </ul>
+              <div class="project-footer">
+                <span>Focus: preprocessing & model evaluation</span>
+                <span></span>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-card">
+              <div class="project-image-wrapper">
+                <!-- Replace src with your screenshot path -->
+                <img src="images/diabetic-prediction.jpg" alt="Diabetic Patient Prediction" class="project-image" />
+                <div class="project-image-label">ML Experiment</div>
+              </div>
+              <div class="project-kicker">ML • Healthcare</div>
+              <div class="project-title">Diabetic Patient Prediction</div>
+              <div class="project-tech">Python · ML (Supervised)</div>
+              <p class="project-desc">
+                A predictive model that estimates diabetes risk based on patient attributes.
+              </p>
+              <ul class="project-bullets">
+                <li>Cleaned and prepared dataset for modeling.</li>
+                <li>Compared multiple algorithms to choose a better performer.</li>
+              </ul>
+              <div class="project-footer">
+                <span>Focus: feature selection & comparison</span>
+                <span></span>
+              </div>
+            </article>
+
+            <!-- Project 4 -->
+            <article class="project-card">
+              <div class="project-image-wrapper">
+                <!-- Replace src with your screenshot path -->
+                <img src="images/academic-dashboard.jpg" alt="Academic Planner Dashboard" class="project-image" />
+                <div class="project-image-label">BI Dashboard</div>
+              </div>
+              <div class="project-kicker">Analytics • Dashboard</div>
+              <div class="project-title">Academic Planner & Dashboard</div>
+              <div class="project-tech">Excel · Power BI</div>
+              <p class="project-desc">
+                A dashboard to track assignments, attendance, and academic progress.
+              </p>
+              <ul class="project-bullets">
+                <li>Used pivot tables and KPIs to summarize performance.</li>
+                <li>Visualized trends using charts and filters.</li>
+              </ul>
+              <div class="project-footer">
+                <span>Focus: reporting & data visualization</span>
+                <span></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ACHIEVEMENTS & CERTIFICATIONS -->
+        <section id="achievements">
+          <h2 class="section-heading">Achievements & Certifications</h2>
+          <p class="section-subtitle">
+            Things that highlight my consistency, learning, and technical growth.
+          </p>
+
+          <div class="badges-grid">
+            <article class="badge-card">
+              <div class="badge-title">Machine Learning (Self-Learning + Projects)</div>
+              <div class="badge-meta">
+                Built ML projects such as Resume Screening, Fraud Detection, and Diabetic Prediction.
+              </div>
+              <div class="badge-tag-row">
+                <span class="badge-tag">ML Basics</span>
+                <span class="badge-tag">Supervised Learning</span>
+                <span class="badge-tag">Model Evaluation</span>
+              </div>
+            </article>
+
+            <article class="badge-card">
+              <div class="badge-title">Python for Data & Logic</div>
+              <div class="badge-meta">
+                Strong foundation in Python focused on problem solving, scripts, and clean logic.
+              </div>
+              <div class="badge-tag-row">
+                <span class="badge-tag">Python</span>
+                <span class="badge-tag">Problem Solving</span>
+                <span class="badge-tag">DSA Foundations</span>
+              </div>
+            </article>
+
+            <article class="badge-card">
+              <div class="badge-title">Analytics & Dashboards</div>
+              <div class="badge-meta">
+                Academic planner and performance dashboard using Excel and Power BI.
+              </div>
+              <div class="badge-tag-row">
+                <span class="badge-tag">Excel</span>
+                <span class="badge-tag">Power BI</span>
+                <span class="badge-tag">Reporting</span>
+              </div>
+            </article>
+
+            <article class="badge-card">
+              <div class="badge-title">Continuous Learning</div>
+              <div class="badge-meta">
+                Actively practising DSA, ML concepts, and real datasets to prepare for placements.
+              </div>
+              <div class="badge-tag-row">
+                <span class="badge-tag">Placement Prep</span>
+                <span class="badge-tag">Consistency</span>
+                <span class="badge-tag">Self-Learner</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education">
+          <h2 class="section-heading">Education</h2>
+          <p class="section-subtitle">My academic background.</p>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-title">Bachelor of Computer Applications (BCA)</div>
+              <div class="timeline-meta">BIT Mesra • 2023 – 2026</div>
+              <div class="timeline-extra">
+                Coursework: DSA, Software Engineering, Machine Learning, DBMS, Web Programming
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-title">Class 12 – PCM (59.8%)</div>
+              <div class="timeline-meta">DAV Public School • 2021 – 2023</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-title">Class 10 – 77.8%</div>
+              <div class="timeline-meta">DAV Public School • 2020 – 2021</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+          <h2 class="section-heading">Contact</h2>
+          <p class="section-subtitle">
+            Interested in hiring me, collaborating, or discussing a project? Reach out.
+          </p>
+
+          <div class="contact-grid">
+            <div class="contact-card">
+              <div class="contact-row">
+                <div class="contact-label">Email</div>
+                <div class="contact-value">
+                  <a href="mailto:rishudubey3885@gmail.com">rishudubey3885@gmail.com</a>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-label">Phone</div>
+                <div class="contact-value">
+                  <a href="tel:+917324090988">+91 73240 90988</a>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-label">Location</div>
+                <div class="contact-value">Ranchi, India</div>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-label">Profiles</div>
+              <div class="social-row">
+                <a class="social-pill" href="https://linkedin.com/in/rishu-kumar-dubey-604554198" target="_blank" rel="noreferrer">
+                  LinkedIn Profile
+                </a>
+                <a class="social-pill" href="https://github.com/Rishudubey" target="_blank" rel="noreferrer">
+                  GitHub Profile
+                </a>
+              </div>
+              <p style="margin-top:0.7rem; color:var(--muted);">
+                I’m open to <strong>internships, entry-level roles</strong>, and
+                <strong>project collaborations</strong> in Python, ML, or Analytics.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        © <span id="year"></span> • Built by Rishu Kumar Dubey • Python · ML · Data
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href");
+        if (targetId.length > 1) {
+          const el = document.querySelector(targetId);
+          if (el) {
+            e.preventDefault();
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
